@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form View -->
+    <record id="clinic_appointment_view_form" model="ir.ui.view">
+        <field name="name">clinic.appointment.view.form</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header invisible="not id">
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title" invisible="not id">
+                        <h1><field name="patient_id" class="oe_inline" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Informasi Kunjungan">
+                            <field name="patient_id" string="Pasien" options="{'no_create': True, 'no_open': True}" placeholder="Pilih atau cari pasien..." readonly="state != 'draft'"/>
+                            <field name="doctor_id" string="Dokter" options="{'no_create': True, 'no_open': True}" placeholder="Pilih dokter..." readonly="state != 'draft'"/>
+                            <field name="appointment_datetime" string="Waktu Kunjungan" widget="datetime" placeholder="Pilih tanggal dan jam" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Detail Keluhan">
+                            <field name="complaint" string="Keluhan Utama" placeholder="Deskripsikan keluhan pasien..." nolabel="1" colspan="2" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+
+                    <!-- Chatter & Activities -->
+                    <div name="chatter_activities" class="card mt-2" invisible="not id">
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div name="action_buttons" class="mt-4" invisible="not id">
+                        <button name="action_confirm" string="Konfirmasi" invisible="state != 'draft'" type="object" class="btn-primary me-2" help="Konfirmasi appointment ini" groups="galerimedika_clinic.group_clinic_receptionist,galerimedika_clinic.group_clinic_manager"/>
+                        <button name="action_in_progress" string="Mulai Pemeriksaan" invisible="state != 'confirmed'" type="object" class="btn-warning me-2" help="Konfirmasi bahwa pasien sedang diperiksa" groups="galerimedika_clinic.group_clinic_receptionist,galerimedika_clinic.group_clinic_manager"/>
+                        <button name="action_done" string="Selesai" type="object" invisible="state != 'in_progress'" class="btn-success me-2" help="Konfirmasi bahwa proses pemeriksaan sudah selesai" groups="galerimedika_clinic.group_clinic_receptionist,galerimedika_clinic.group_clinic_manager"/>
+                        <button name="action_cancel" string="Batal" type="object" invisible="state not in ['draft','confirmed','in_progress']" class="btn-danger me-2" help="Batalkan appointment" groups="galerimedika_clinic.group_clinic_receptionist,galerimedika_clinic.group_clinic_manager"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="clinic_appointment_view_list" model="ir.ui.view">
+        <field name="name">clinic.appointment.view.list</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <list default_order="appointment_datetime desc">
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="appointment_datetime"/>
+                <field name="state" widget="badge" decoration-success="state=='done'" decoration-warning="state=='in_progress'" decoration-danger="state=='cancelled'" decoration-info="state=='confirmed'"/>
+                <field name="complaint" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="clinic_appointment_view_kanban" model="ir.ui.view">
+        <field name="name">clinic.appointment.view.kanban</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_card_header">
+                                <strong>
+                                    <field name="patient_id"/>
+                                </strong>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <div class="o_kanban_record_body">
+                                    <field name="appointment_datetime" widget="remaining_days"/>
+                                    <field name="doctor_id" class="text-muted"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Calendar View -->
+    <record id="clinic_appointment_view_calendar" model="ir.ui.view">
+        <field name="name">clinic.appointment.view.calendar</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <calendar date_start="appointment_datetime" string="Jadwal Appointment" color="doctor_id" event_limit="5">
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="state" widget="badge" decoration-success="state=='done'" decoration-warning="state=='in_progress'" decoration-danger="state=='cancelled'" decoration-info="state=='confirmed'"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="clinic_appointment_view_search" model="ir.ui.view">
+        <field name="name">clinic.appointment.view.search</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <search string="Cari Reservasi/Pendaftaran">
+                <field name="patient_id" string="Pasien" filter_domain="['|', ('patient_id.name','ilike',self), ('patient_id.nik','ilike',self)]"/>
+                <field name="doctor_id" string="Dokter"/>
+                <field name="appointment_datetime" string="Tanggal" filter_domain="[('appointment_datetime','&gt;=',self), ('appointment_datetime','&lt;=',self)]"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="filter_confirmed" string="Dikonfirmasi" domain="[('state','=','confirmed')]"/>
+                <filter name="filter_in_progress" string="Dalam Pemeriksaan" domain="[('state','=','in_progress')]"/>
+                <filter name="filter_done" string="Selesai" domain="[('state','=','done')]"/>
+                <filter name="filter_cancelled" string="Dibatalkan" domain="[('state','=','cancelled')]"/>
+                <separator/>
+                <filter name="group_by_state" string="Status" context="{'group_by':'state'}"/>
+                <filter name="group_by_doctor" string="Dokter" context="{'group_by':'doctor_id'}"/>
+            </search>
+        </field>
+    </record>
+
+</odoo>

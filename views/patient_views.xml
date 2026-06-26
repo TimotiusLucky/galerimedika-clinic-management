@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="clinic_patient_view_list" model="ir.ui.view">
+        <field name="name">clinic.patient.view.list</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <list default_order="name">
+                <field name="name"/>
+                <field name="nik"/>
+                <field name="date_of_birth"/>
+                <field name="age"/>
+                <field name="blood_type"/>
+                <field name="phone" optional="hide"/>
+                <field name="email" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="clinic_patient_view_form" model="ir.ui.view">
+        <field name="name">clinic.patient.view.form</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_view_appointments" class="oe_stat_button" context="{'search_default_patient_id': id}">
+                            <div class="o_form_field o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="appointment_count"/>
+                                </span>
+                                <span class="o_stat_text">Reservasi &amp; Pendaftaran</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nama Lengkap"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identitas">
+                            <field name="nik" string="NIK"/>
+                            <field name="date_of_birth" string="Tanggal Lahir"/>
+                            <field name="age" string="Usia"/>
+                            <field name="blood_type" string="Golongan Darah"/>
+                        </group>
+                        <group string="Kontak">
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="street" string="Alamat"/>
+                            <field name="city" string="Kota"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

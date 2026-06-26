@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Action Window -->
+    <record id="action_clinic_appointment" model="ir.actions.act_window">
+        <field name="res_model">clinic.appointment</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+    </record>
+    <record id="action_clinic_patient" model="ir.actions.act_window">
+        <field name="res_model">clinic.patient</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_clinic_doctor" model="ir.actions.act_window">
+        <field name="res_model">clinic.doctor</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <!-- Menu (Parent) -->
+    <menuitem
+        id="menu_galerimedika_root"
+        name="Galeri Medika"
+        sequence="10"
+        action="action_clinic_appointment"/>
+
+    <!-- Menu (Child) -->
+    <menuitem
+        id="menu_galerimedika_appointment"
+        name="Reservasi &amp; Pendaftaran"
+        action="action_clinic_appointment"
+        parent="menu_galerimedika_root"
+        sequence="1"/>
+    <menuitem
+        id="menu_galerimedika_patient"
+        name="Pasien"
+        action="action_clinic_patient"
+        parent="menu_galerimedika_root"
+        sequence="2"/>
+    <menuitem
+        id="menu_galerimedika_doctor"
+        name="Dokter"
+        action="action_clinic_doctor"
+        parent="menu_galerimedika_root"
+        sequence="3"/>
+
+</odoo>

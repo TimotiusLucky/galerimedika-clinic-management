@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Data Dokter -->
+        <record id="res_partner_dr_andi" model="res.partner">
+            <field name="name">dr. Andi Pratama</field>
+            <field name="phone">+62 812-3456-7890</field>
+            <field name="email">andi.pratama@galerimedika.com</field>
+            <field name="street">Jl. Sehat No. 12</field>
+            <field name="city">Jakarta Pusat</field>
+        </record>
+        <record id="dr_andi" model="clinic.doctor">
+            <field name="partner_id" ref="res_partner_dr_andi"/>
+            <field name="specialization">pd</field>
+            <field name="license_number">445/0042/SIP-DS/DPMPTSP/2026</field>
+        </record>
+
+        <record id="res_partner_dr_siti" model="res.partner">
+            <field name="name">dr. Siti Nurhaliza</field>
+            <field name="phone">+62 813-9876-5432</field>
+            <field name="email">siti.nurhaliza@galerimedika.com</field>
+            <field name="street">Jl. Gigi Putih No. 5</field>
+            <field name="city">Jakarta Selatan</field>
+        </record>
+        <record id="dr_siti" model="clinic.doctor">
+            <field name="partner_id" ref="res_partner_dr_siti"/>
+            <field name="specialization">gigi</field>
+            <field name="license_number">556/0043/SIP-DS/DPMPTSP/2026</field>
+        </record>
+
+        <!-- Data Pasien -->
+        <record id="res_partner_pasien_budi" model="res.partner">
+            <field name="name">Budi Santoso</field>
+            <field name="phone">+62 856-1111-2222</field>
+            <field name="email">budi.santoso@email.com</field>
+            <field name="street">Jl. Melati No. 3</field>
+            <field name="city">Jakarta Timur</field>
+        </record>
+        <record id="pasien_budi" model="clinic.patient">
+            <field name="partner_id" ref="res_partner_pasien_budi"/>
+            <field name="nik">3174031508900001</field>
+            <field name="date_of_birth">2002-03-01</field>
+            <field name="age">24</field>
+            <field name="blood_type">a</field>
+        </record>
+
+        <record id="res_partner_ani" model="res.partner">
+            <field name="name">Ani Rahmawati</field>
+            <field name="phone">+62 857-3333-4444</field>
+            <field name="email">ani.rahmawati@email.com</field>
+            <field name="street">Jl. Anggrek No. 8</field>
+            <field name="city">Jakarta Barat</field>
+        </record>
+        <record id="pasien_ani" model="clinic.patient">
+            <field name="partner_id" ref="res_partner_ani"/>
+            <field name="nik">3174031608900002</field>
+            <field name="date_of_birth">2003-05-15</field>
+            <field name="age">23</field>
+            <field name="blood_type">b</field>
+        </record>
+
+        <record id="res_partner_cahyo" model="res.partner">
+            <field name="name">Cahyo Wibowo</field>
+            <field name="phone">+62 858-5555-6666</field>
+            <field name="email">cahyo.wibowo@email.com</field>
+            <field name="street">Jl. Mawar No. 21</field>
+            <field name="city">Jakarta Utara</field>
+        </record>
+        <record id="pasien_cahyo" model="clinic.patient">
+            <field name="partner_id" ref="res_partner_cahyo"/>
+            <field name="nik">3174031708900003</field>
+            <field name="date_of_birth">2004-06-20</field>
+            <field name="age">22</field>
+            <field name="blood_type">o</field>
+        </record>
+
+        <!-- Data Appointment -->
+        <record id="appointment_1" model="clinic.appointment">
+            <field name="patient_id" ref="pasien_budi"/>
+            <field name="doctor_id" ref="dr_andi"/>
+            <field name="appointment_datetime">2026-07-01 09:00:00</field>
+            <field name="state">confirmed</field>
+            <field name="complaint">Pusing, Mual, dan Demam tinggi</field>
+        </record>
+
+        <record id="appointment_2" model="clinic.appointment">
+            <field name="patient_id" ref="pasien_ani"/>
+            <field name="doctor_id" ref="dr_andi"/>
+            <field name="appointment_datetime">2026-07-01 12:00:00</field>
+            <field name="state">in_progress</field>
+            <field name="complaint">Demam tinggi</field>
+        </record>
+
+        <record id="appointment_3" model="clinic.appointment">
+            <field name="patient_id" ref="pasien_cahyo"/>
+            <field name="doctor_id" ref="dr_andi"/>
+            <field name="appointment_datetime">2026-07-01 15:00:00</field>
+            <field name="state">draft</field>
+            <field name="complaint">Pusing dan mual</field>
+        </record>
+
+        <record id="appointment_4" model="clinic.appointment">
+            <field name="patient_id" ref="pasien_ani"/>
+            <field name="doctor_id" ref="dr_siti"/>
+            <field name="appointment_datetime">2026-08-01 08:00:00</field>
+            <field name="state">confirmed</field>
+            <field name="complaint">Gusi bengkak</field>
+        </record>
+
+        <record id="appointment_5" model="clinic.appointment">
+            <field name="patient_id" ref="pasien_cahyo"/>
+            <field name="doctor_id" ref="dr_siti"/>
+            <field name="appointment_datetime">2026-06-24 10:00:00</field>
+            <field name="state">done</field>
+            <field name="complaint">Cabut gigi</field>
+        </record>
+
+    </data>
+</odoo>

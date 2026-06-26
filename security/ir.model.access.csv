@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_clinic_patient_internal,clinic.patient.internal,model_clinic_patient,base.group_user,1,0,0,0
+access_clinic_doctor_internal,clinic.doctor.internal,model_clinic_doctor,base.group_user,1,0,0,0
+access_clinic_appointment_internal,clinic.appointment.internal,model_clinic_appointment,base.group_user,1,0,0,0
+
+access_clinic_patient_receptionist,clinic.patient,model_clinic_patient,galerimedika_clinic.group_clinic_receptionist,1,1,1,1
+access_clinic_doctor_receptionist,clinic.doctor,model_clinic_doctor,galerimedika_clinic.group_clinic_receptionist,1,0,0,0
+access_clinic_appointment_receptionist,clinic.appointment,model_clinic_appointment,galerimedika_clinic.group_clinic_receptionist,1,1,1,0
+access_res_partner_receptionist,res.partner.receptionist,base.model_res_partner,galerimedika_clinic.group_clinic_receptionist,1,1,1,1
+
+
+access_clinic_patient_manager,clinic.patient,model_clinic_patient,galerimedika_clinic.group_clinic_manager,1,1,1,1
+access_clinic_doctor_manager,clinic.doctor,model_clinic_doctor,galerimedika_clinic.group_clinic_manager,1,1,1,1
+access_clinic_appointment_manager,clinic.appointment,model_clinic_appointment,galerimedika_clinic.group_clinic_manager,1,1,1,1
+access_res_partner_manager,res.partner.manager,base.model_res_partner,galerimedika_clinic.group_clinic_manager,1,1,1,1

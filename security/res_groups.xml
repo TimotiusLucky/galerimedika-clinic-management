@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+
+        <record model="ir.module.category" id="module_category_galerimedika">
+            <field name="name">Galeri Medika</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Grup Privilege -->
+        <record id="privilege_appointment" model="res.groups.privilege">
+            <field name="name">Pendaftaran &amp; Reservasi</field>
+            <field name="category_id" ref="module_category_galerimedika"/>
+        </record>
+        <record id="privilege_masterdata" model="res.groups.privilege">
+            <field name="name">Manajemen Data Master</field>
+            <field name="category_id" ref="module_category_galerimedika"/>
+        </record>
+
+        <!-- Grup Pengguna -->
+        <record model="res.groups" id="group_clinic_receptionist">
+            <field name="name">Resepsionis</field>
+            <field name="privilege_id" ref="privilege_appointment"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_partner_manager'))]"/>
+        </record>
+        <record model="res.groups" id="group_clinic_manager">
+            <field name="name">Koordinator Klinik</field>
+            <field name="privilege_id" ref="privilege_masterdata"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_partner_manager'))]"/>
+        </record>
+
+    </data>
+
+</odoo>
